@@ -3,29 +3,25 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
-import { useYear } from '../hooks/useYear';
 
-const content = (year) => `
+const content = `
 # Privacy Policy
 
-**Effective Date: ${year}**
+**Effective date: 30 December 2026**
 
-At Satish Insights, your privacy is our priority. This document outlines the types of personal information that is received and collected by our website and how it is used.
+Satish Insights is a personal blog by Satish Chandra Karki. You can read it without creating an account or giving your name or email address.
 
-### Information We Collect
-We only collect information about you if we have a reason to do so—for example, to provide our services, to communicate with you, or to make our services better. This usually includes:
-- **Email Address:** When you subscribe to our newsletter.
-- **Usage Data:** Anonymous analytics to help us understand how you interact with our content.
+### Information collected
+- **Hosting:** Vercel hosts this site and may process technical information, such as your IP address and browser type, to deliver and protect it.
+- **Analytics:** This site does not use analytics.
+- **Browser storage:** This site does not set cookies. It saves one item in your browser: a note that you have seen the intro, so it does not play again. You can remove it by clearing this site's data in your browser.
+- **Other services:** Pages load their fonts from Google Fonts, so Google receives technical information such as your IP address and browser type.
 
-### How We Use Information
-- To deliver the newsletter you requested.
-- To analyze trends and optimize the user experience.
-- To protect our website against malicious activity.
+### If you email me
+I receive your email address and message, and use them only to reply to you.
 
-### Your Choices
-You may opt-out of our newsletter at any time by clicking the "unsubscribe" link at the bottom of any email we send. 
-
-If you have any questions about this Privacy Policy, please contact us.
+### Contact
+Questions about this policy: [satishchandrakarki@gmail.com](mailto:satishchandrakarki@gmail.com)
 `;
 
 export default function Privacy() {
@@ -44,7 +40,7 @@ export default function Privacy() {
         </Link>
       </div>
       <div className="article-content glass-panel" style={{ padding: '40px' }}>
-        <ReactMarkdown>{content(useYear())}</ReactMarkdown>
+        <ReactMarkdown>{content}</ReactMarkdown>
       </div>
     </motion.main>
   );
