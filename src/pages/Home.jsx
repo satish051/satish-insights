@@ -5,7 +5,6 @@ import { motion, useScroll, useTransform, AnimatePresence, PresenceContext } fro
 import { articles } from '../data/articles';
 import { works } from '../data/works';
 import { photos } from '../data/photography';
-import Newsletter from '../components/Newsletter';
 import MagneticButton from '../components/MagneticButton';
 import RevealText from '../components/RevealText';
 import TiltCard from '../components/TiltCard';
@@ -347,8 +346,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-
-        <Newsletter />
       </PresenceContext.Provider>
       </div> {/* End astral-frozen wrapper */}
       

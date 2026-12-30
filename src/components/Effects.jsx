@@ -2,7 +2,6 @@ import React, { Suspense, lazy, useEffect, useState } from 'react';
 import ErrorBoundary from './ErrorBoundary';
 import CustomCursor from './CustomCursor';
 import ParticleField from './ParticleField';
-import SentientFAB from './SentientFAB';
 
 // Three.js is large and purely decorative, so it loads after the page
 const EyeOfAgamotto = lazy(() => import('./EyeOfAgamotto'));
@@ -37,7 +36,6 @@ export default function Effects() {
     <>
       <ErrorBoundary name="Custom cursor"><CustomCursor /></ErrorBoundary>
       <ErrorBoundary name="Particles"><ParticleField /></ErrorBoundary>
-      <ErrorBoundary name="Floating button"><SentientFAB /></ErrorBoundary>
       {webGL && (
         <ErrorBoundary name="3D eye">
           <Suspense fallback={null}><EyeOfAgamotto /></Suspense>

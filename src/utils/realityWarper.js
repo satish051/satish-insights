@@ -40,8 +40,7 @@ export const triggerRealityWarp = async (toggleCallback) => {
   const canvas = await html2canvas(document.body, {
     useCORS: true,
     scale: 1, // keep it low-res for performance, we are shattering it anyway
-    logging: false,
-    ignoreElements: (element) => element.classList.contains('sentient-fab') // don't capture things that move too fast
+    logging: false
   });
 
   // 2. Style canvas to cover screen

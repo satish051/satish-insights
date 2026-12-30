@@ -4,7 +4,6 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { articles } from '../data/articles';
 import { categories } from '../data/pages';
-import Newsletter from '../components/Newsletter';
 import NotFound from './NotFound';
 
 export default function Category() {
@@ -70,8 +69,6 @@ export default function Category() {
           </div>
         )}
       </section>
-
-      <Newsletter />
     </motion.main>
   );
 }

@@ -888,49 +888,6 @@ body.dark .astral-frozen {
   border-radius: 50%;
 }
 
-/* Newsletter section */
-.newsletter-card {
-  padding: 48px 32px;
-  text-align: center;
-  margin-bottom: 60px;
-}
-
-.newsletter-card h2 {
-  font-size: 1.7rem;
-  margin-bottom: 12px;
-}
-
-.newsletter-card p {
-  color: var(--text-muted);
-  margin-bottom: 32px;
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.newsletter-form {
-  display: flex;
-  gap: 12px;
-  max-width: 450px;
-  margin: 0 auto;
-}
-
-.newsletter-form input {
-  flex: 1;
-  padding: 12px 20px;
-  border: 1px solid var(--panel-border);
-  border-radius: 30px;
-  background: rgba(0, 0, 0, 0.03);
-  color: var(--text-main);
-  font-family: var(--font-sans);
-  font-size: 1rem;
-}
-
-.newsletter-form input:focus {
-  outline: none;
-  border-color: var(--accent-cyan);
-}
-
 /* Article Reading Page Overrides */
 .article-content h2 {
   font-size: 2.25rem;
@@ -1019,10 +976,6 @@ body.dark .astral-frozen {
     grid-template-columns: 1fr;
   }
   
-  .newsletter-form {
-    flex-direction: column;
-  }
-
   .stats-row {
     gap: 24px;
   }
@@ -1375,12 +1328,6 @@ body.dark .astral-frozen {
   .featured-grid, .photography-grid {
     grid-template-columns: 1fr;
     gap: 20px;
-  }
-
-  .sentient-fab {
-    transform: scale(0.8) !important;
-    bottom: 16px !important;
-    left: 16px !important;
   }
 
   .eye-of-agamotto {

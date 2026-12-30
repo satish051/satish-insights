@@ -4,7 +4,6 @@ import { ArrowLeft } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { motion, useScroll } from 'framer-motion';
 import { articles } from '../data/articles';
-import Newsletter from '../components/Newsletter';
 import NotFound from './NotFound';
 
 export default function Article() {
@@ -89,8 +88,6 @@ export default function Article() {
         </motion.div>
         
       </article>
-
-      <Newsletter />
     </motion.main>
   );
 }
