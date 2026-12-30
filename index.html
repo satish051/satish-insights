@@ -11,8 +11,53 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <meta name="theme-color" content="#0ea5e9" />
+    <!-- Intro: home page, first visit only, under 1.5 seconds. Click, key or button skips it.
+         It is plain CSS over a finished page and a timer removes it, so it cannot block the blog. -->
+    <script>
+      (function () {
+        try {
+          if (location.pathname !== '/' || localStorage.getItem('hasSeenIntro')) return;
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          localStorage.setItem('hasSeenIntro', 'true');
+        } catch (e) { return; }
+        var root = document.documentElement;
+        var end = function () { root.classList.remove('intro'); };
+        root.classList.add('intro');
+        setTimeout(end, 1450);
+        addEventListener('pointerdown', end, { once: true });
+        addEventListener('keydown', end, { once: true });
+      })();
+    </script>
+    <style>
+      #intro { display: none; }
+      .intro #intro { position: fixed; inset: 0; z-index: 9999999; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #000; }
+      #intro .spark { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #F39C12; box-shadow: 0 0 20px 5px #F39C12, 0 0 40px 10px #FFD700; animation: intro-spark 0.4s ease-out both; }
+      #intro svg { position: absolute; width: 80vmin; height: 80vmin; animation: intro-breach 0.55s ease-in 0.9s both; }
+      #intro g { stroke-dasharray: 400; animation: intro-draw 0.65s ease-out 0.3s both; }
+      #intro .flash { position: absolute; inset: 0; background: #fff; animation: intro-flash 0.3s ease-in 1.15s both; }
+      #intro button { position: absolute; right: 24px; bottom: 24px; z-index: 1; min-height: 44px; padding: 0 20px; border: 1px solid #F39C12; border-radius: 24px; background: #000; color: #fff; font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; }
+      @keyframes intro-spark { 0% { transform: scale(0); } 60% { transform: scale(1.5); } 100% { transform: scale(0); } }
+      @keyframes intro-draw { from { stroke-dashoffset: 400; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+      @keyframes intro-breach { to { transform: scale(15) rotate(45deg); } }
+      @keyframes intro-flash { from { opacity: 0; } to { opacity: 1; } }
+    </style>
   </head>
   <body>
+    <div id="intro">
+      <div class="spark"></div>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="none" stroke="#F39C12" stroke-width="1.5">
+          <circle cx="50" cy="50" r="48" />
+          <circle cx="50" cy="50" r="44" />
+          <circle cx="50" cy="50" r="25" />
+          <path d="M50,6 Q94,50 50,94 Q6,50 50,6" />
+          <path d="M25,25 L75,75 M25,75 L75,25" />
+          <path d="M50,25 A25,25 0 0,1 75,50 A25,25 0 0,1 50,75 A25,25 0 0,1 25,50 A25,25 0 0,1 50,25" />
+        </g>
+      </svg>
+      <div class="flash"></div>
+      <button type="button">Skip intro</button>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

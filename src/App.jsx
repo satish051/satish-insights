@@ -13,7 +13,6 @@ import Effects from './components/Effects';
 import NotFound from './pages/NotFound';
 import Transcript from './pages/Transcript';
 import { mysticAudio } from './utils/mysticAudio';
-import MysticIntroSequence from './components/MysticIntroSequence';
 
 const PageTransition = ({ children }) => {
   React.useEffect(() => {
@@ -58,26 +57,11 @@ const PageTransition = ({ children }) => {
 
 function App() {
   const location = useLocation();
-  const [showIntro, setShowIntro] = React.useState(() => {
-    // Only show intro once per session
-    return !sessionStorage.getItem('hasSeenIntro');
-  });
-
-  const handleIntroComplete = () => {
-    sessionStorage.setItem('hasSeenIntro', 'true');
-    setShowIntro(false);
-  };
 
   return (
     <>
-      <AnimatePresence>
-        {showIntro && <MysticIntroSequence onComplete={handleIntroComplete} />}
-      </AnimatePresence>
-
-      {!showIntro && (
-        <>
-          <Effects />
-          <ScrollToTop />
+      <Effects />
+      <ScrollToTop />
 
       <div className="app-container">
         <Header />
@@ -96,8 +80,6 @@ function App() {
         </AnimatePresence>
         <Footer />
       </div>
-        </>
-      )}
     </>
   );
 }
