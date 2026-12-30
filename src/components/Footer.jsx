@@ -85,7 +85,7 @@ export default function Footer() {
             <h4 style={{ marginBottom: '16px', color: 'var(--text-main)' }}>Legal</h4>
             <Link to="/privacy" onClick={scrollToTop}>Privacy Policy</Link>
             <Link to="/terms" onClick={scrollToTop}>Terms of Service</Link>
-            <a href="mailto:contact@satishinsights.com">Contact</a>
+            <a href="mailto:satishchandrakarki@gmail.com">Contact</a>
           </div>
         </div>
 
