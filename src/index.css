@@ -22,7 +22,7 @@ html {
   --error-crimson: #DC143C;
 
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Cinzel', 'Playfair Display', Georgia, serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
 }
 
 body.dark {
