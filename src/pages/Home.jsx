@@ -54,14 +54,31 @@ export default function Home() {
       const element = document.getElementById(id);
       if (!element) return;
       let timer;
+      // If something cuts the smooth scroll short, finish the jump once scrolling has ended,
+      // unless the visitor has started scrolling on their own
+      const finish = () => {
+        stop();
+        if (Math.abs(element.getBoundingClientRect().top) > 40) element.scrollIntoView({ behavior: 'instant' });
+      };
+      const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+      const stop = () => {
+        clearTimeout(timer);
+        document.removeEventListener('scrollend', finish);
+        inputs.forEach((type) => window.removeEventListener(type, stop));
+      };
       const scroll = () => {
-        timer = setTimeout(() => element.scrollIntoView({ behavior: 'smooth' }), 300);
+        timer = setTimeout(() => {
+          document.addEventListener('scrollend', finish);
+          inputs.forEach((type) => window.addEventListener(type, stop, { passive: true }));
+          element.scrollIntoView({ behavior: 'smooth' });
+          timer = setTimeout(stop, 3000);
+        }, 300);
       };
       // Wait for the page to finish loading, or the browser's own jump cuts this one short
       if (document.readyState === 'complete') scroll();
       else window.addEventListener('load', scroll, { once: true });
       return () => {
-        clearTimeout(timer);
+        stop();
         window.removeEventListener('load', scroll);
       };
     }

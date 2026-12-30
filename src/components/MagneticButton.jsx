@@ -20,7 +20,9 @@ export default function MagneticButton({ children, className, onClick, href }) {
     setIsHovered(false);
   };
 
-  const Inner = () => (
+  // Plain markup, not a component: a component made here would be rebuilt on every
+  // pointer movement, and a click that lands during a rebuild is lost
+  const inner = (
     <motion.div
       ref={ref}
       animate={{ x: position.x, y: position.y }}
@@ -45,11 +47,12 @@ export default function MagneticButton({ children, className, onClick, href }) {
 
   if (href) {
     return (
-      <a href={href} style={{ display: 'inline-block', textDecoration: 'none' }}>
-        <Inner />
+      // draggable off: a small slip of the mouse must stay a click, not start dragging the link
+      <a href={href} draggable={false} style={{ display: 'inline-block', textDecoration: 'none' }}>
+        {inner}
       </a>
     );
   }
 
-  return <Inner />;
+  return inner;
 }
