@@ -9,13 +9,10 @@ import Article from './pages/Article';
 import Category from './pages/Category';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
-import CustomCursor from './components/CustomCursor';
+import Effects from './components/Effects';
 import NotFound from './pages/NotFound';
 import Transcript from './pages/Transcript';
-import ParticleField from './components/ParticleField';
 import { mysticAudio } from './utils/mysticAudio';
-import EyeOfAgamotto from './components/EyeOfAgamotto';
-import SentientFAB from './components/SentientFAB';
 import MysticIntroSequence from './components/MysticIntroSequence';
 
 const PageTransition = ({ children }) => {
@@ -79,14 +76,9 @@ function App() {
 
       {!showIntro && (
         <>
-          <CustomCursor />
+          <Effects />
           <ScrollToTop />
-      
-      <ParticleField />
-      
-      <EyeOfAgamotto />
-      <SentientFAB />
-      
+
       <div className="app-container">
         <Header />
         <AnimatePresence mode="wait">

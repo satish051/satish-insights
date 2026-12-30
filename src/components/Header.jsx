@@ -37,11 +37,20 @@ export default function Header() {
     }
   }, []);
 
-  const toggleTheme = () => {
-    triggerRealityWarp(() => {
+  const toggleTheme = async () => {
+    let switched = false;
+    const switchTheme = () => {
+      switched = true;
       document.body.classList.toggle('dark');
       setIsDark(!isDark);
-    });
+    };
+    try {
+      await triggerRealityWarp(switchTheme);
+    } catch (error) {
+      // The theme still changes when the shatter effect cannot run
+      console.warn('Theme effect was turned off:', error?.message);
+      if (!switched) switchTheme();
+    }
   };
 
   const handleHomeClick = () => {
