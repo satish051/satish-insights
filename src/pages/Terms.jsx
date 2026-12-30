@@ -1,13 +1,14 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
+import { useYear } from '../hooks/useYear';
 
-const content = `
+const content = (year) => `
 # Terms of Service
 
-**Effective Date: ${new Date().getFullYear()}**
+**Effective Date: ${year}**
 
 By accessing and using Satish Insights, you accept and agree to be bound by the terms and provision of this agreement.
 
@@ -24,10 +25,6 @@ By using our site, you consent to our website's Terms of Service.
 `;
 
 export default function Terms() {
-  useEffect(() => {
-    document.title = 'Terms of Service - Satish Insights';
-  }, []);
-
   return (
     <motion.main
       initial={{ opacity: 0, y: 10 }}
@@ -43,7 +40,7 @@ export default function Terms() {
         </Link>
       </div>
       <div className="article-content glass-panel" style={{ padding: '40px' }}>
-        <ReactMarkdown>{content}</ReactMarkdown>
+        <ReactMarkdown>{content(useYear())}</ReactMarkdown>
       </div>
     </motion.main>
   );

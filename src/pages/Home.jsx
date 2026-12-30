@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ExternalLink, Sparkles, X } from 'lucide-react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { motion, useScroll, useTransform, AnimatePresence, PresenceContext } from 'framer-motion';
 import { articles } from '../data/articles';
 import { works } from '../data/works';
 import { photos } from '../data/photography';
@@ -53,11 +53,18 @@ export default function Home() {
     if (location.hash) {
       const id = location.hash.replace('#', '');
       const element = document.getElementById(id);
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }, 300);
-      }
+      if (!element) return;
+      let timer;
+      const scroll = () => {
+        timer = setTimeout(() => element.scrollIntoView({ behavior: 'smooth' }), 300);
+      };
+      // Wait for the page to finish loading, or the browser's own jump cuts this one short
+      if (document.readyState === 'complete') scroll();
+      else window.addEventListener('load', scroll, { once: true });
+      return () => {
+        clearTimeout(timer);
+        window.removeEventListener('load', scroll);
+      };
     }
   }, [location]);
 
@@ -185,6 +192,8 @@ export default function Home() {
         </div>
       </div>
 
+      {/* Sections below still animate in on scroll, even on the first page */}
+      <PresenceContext.Provider value={null}>
       {/* Featured Video */}
       <section id="video" className="video-section container">
         <div className="video-split-layout">
@@ -340,6 +349,7 @@ export default function Home() {
       </section>
 
         <Newsletter />
+      </PresenceContext.Provider>
       </div> {/* End astral-frozen wrapper */}
       
       <AnimatePresence>

@@ -12,6 +12,7 @@ import Terms from './pages/Terms';
 import Effects from './components/Effects';
 import NotFound from './pages/NotFound';
 import Transcript from './pages/Transcript';
+import { getPage } from './data/pages';
 import { mysticAudio } from './utils/mysticAudio';
 
 const PageTransition = ({ children }) => {
@@ -58,6 +59,14 @@ const PageTransition = ({ children }) => {
 function App() {
   const location = useLocation();
 
+  React.useEffect(() => {
+    document.documentElement.classList.add('ready');
+  }, []);
+
+  React.useEffect(() => {
+    document.title = getPage(location.pathname).title;
+  }, [location.pathname]);
+
   return (
     <>
       <Effects />
@@ -65,7 +74,8 @@ function App() {
 
       <div className="app-container">
         <Header />
-        <AnimatePresence mode="wait">
+        {/* initial={false}: the first page is readable at once; later pages keep the portal */}
+        <AnimatePresence mode="wait" initial={false}>
           <PageTransition key={location.pathname}>
             <Routes location={location}>
               <Route path="/" element={<Home />} />

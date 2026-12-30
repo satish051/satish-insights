@@ -11,6 +11,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <meta name="theme-color" content="#0ea5e9" />
+    <!-- intro:start -->
     <!-- Intro: home page, first visit only, under 1.5 seconds. Click, key or button skips it.
          It is plain CSS over a finished page and a timer removes it, so it cannot block the blog. -->
     <script>
@@ -23,26 +24,36 @@
         var root = document.documentElement;
         var end = function () { root.classList.remove('intro'); };
         root.classList.add('intro');
-        setTimeout(end, 1450);
-        addEventListener('pointerdown', end, { once: true });
+        setTimeout(end, 1200);
+        addEventListener('click', end, { once: true });
         addEventListener('keydown', end, { once: true });
       })();
     </script>
     <style>
       #intro { display: none; }
-      .intro #intro { position: fixed; inset: 0; z-index: 9999999; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #000; }
+      .intro #intro { position: fixed; inset: 0; z-index: 9999999; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #000; animation: intro-end 0.05s linear 1.15s forwards; }
       #intro .spark { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #F39C12; box-shadow: 0 0 20px 5px #F39C12, 0 0 40px 10px #FFD700; animation: intro-spark 0.4s ease-out both; }
-      #intro svg { position: absolute; width: 80vmin; height: 80vmin; animation: intro-breach 0.55s ease-in 0.9s both; }
-      #intro g { stroke-dasharray: 400; animation: intro-draw 0.65s ease-out 0.3s both; }
-      #intro .flash { position: absolute; inset: 0; background: #fff; animation: intro-flash 0.3s ease-in 1.15s both; }
+      #intro svg { position: absolute; width: 80vmin; height: 80vmin; will-change: transform; animation: intro-breach 0.4s ease-in 0.75s both; }
+      #intro g { stroke-dasharray: 400; animation: intro-draw 0.5s ease-out 0.25s both; }
+      #intro .flash { position: absolute; inset: 0; background: #fff; animation: intro-flash 0.2s ease-in 0.93s both; }
       #intro button { position: absolute; right: 24px; bottom: 24px; z-index: 1; min-height: 44px; padding: 0 20px; border: 1px solid #F39C12; border-radius: 24px; background: #000; color: #fff; font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; }
+      /* Fades by itself, so a busy page cannot hold the intro on screen */
+      @keyframes intro-end { to { opacity: 0; } }
       @keyframes intro-spark { 0% { transform: scale(0); } 60% { transform: scale(1.5); } 100% { transform: scale(0); } }
       @keyframes intro-draw { from { stroke-dashoffset: 400; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
-      @keyframes intro-breach { to { transform: scale(15) rotate(45deg); } }
+      @keyframes intro-breach { to { transform: scale(6) rotate(45deg); } }
       @keyframes intro-flash { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+    <!-- intro:end -->
+    <style>
+      /* Until the app starts (or if it never does), show anything waiting for a scroll animation */
+      html:not(.ready) main [style*="opacity:0;transform"] { opacity: 1 !important; transform: none !important; }
+      html:not(.ready) #root [style*="clip-path:inset"] { clip-path: none !important; }
+      html:not(.ready) #root .rune-cipher-text { color: inherit !important; }
     </style>
   </head>
   <body>
+    <!-- intro:start -->
     <div id="intro">
       <div class="spark"></div>
       <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -58,6 +69,7 @@
       <div class="flash"></div>
       <button type="button">Skip intro</button>
     </div>
+    <!-- intro:end -->
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

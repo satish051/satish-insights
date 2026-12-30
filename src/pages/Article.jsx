@@ -1,40 +1,19 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { motion, useScroll } from 'framer-motion';
 import { articles } from '../data/articles';
 import Newsletter from '../components/Newsletter';
+import NotFound from './NotFound';
 
 export default function Article() {
   const { slug } = useParams();
   const article = articles.find(a => a.slug === slug);
 
-  useEffect(() => {
-    if (article) {
-      document.title = `${article.title} - Satish Insights`;
-    } else {
-      document.title = 'Article Not Found - Satish Insights';
-    }
-  }, [article]);
-
-  if (!article) {
-    return (
-      <motion.main 
-        className="container" 
-        style={{padding: '120px 0', textAlign: 'center'}}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -10 }}
-        transition={{ duration: 0.3 }}
-      >
-        <h2>Article not found</h2>
-        <Link to="/" className="btn-primary" style={{marginTop: '24px'}}>Go Back Home</Link>
-      </motion.main>
-    );
-  }
-
   const { scrollYProgress } = useScroll();
+
+  if (!article) return <NotFound />;
 
   return (
     <motion.main

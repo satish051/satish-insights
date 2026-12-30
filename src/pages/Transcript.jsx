@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
@@ -16,10 +16,6 @@ You can create software and media that works for you while you sleep.
 `;
 
 export default function Transcript() {
-  useEffect(() => {
-    document.title = 'Video Transcript - Satish Insights';
-  }, []);
-
   return (
     <motion.main
       initial={{ opacity: 0, y: 10 }}

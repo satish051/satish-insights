@@ -2,8 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Github, Twitter, Linkedin, Zap } from 'lucide-react';
 import MagneticButton from './MagneticButton';
+import { useYear } from '../hooks/useYear';
 
 export default function Footer() {
+  const year = useYear();
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -95,7 +97,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p className="footer-text">© {new Date().getFullYear()} Satish Insights. All ideas are simple.</p>
+          <p className="footer-text">© {year} Satish Insights. All ideas are simple.</p>
         </div>
       </div>
     </footer>

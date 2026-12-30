@@ -5,12 +5,17 @@ import App from './App.jsx'
 import { RenderEngineProvider } from './context/RenderEngineContext.jsx'
 import './index.css'
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+const app = (
   <React.StrictMode>
     <RenderEngineProvider>
       <BrowserRouter>
         <App />
       </BrowserRouter>
     </RenderEngineProvider>
-  </React.StrictMode>,
+  </React.StrictMode>
 )
+
+// Built pages already contain their HTML; the development server starts empty
+if (root.hasChildNodes()) ReactDOM.hydrateRoot(root, app)
+else ReactDOM.createRoot(root).render(app)

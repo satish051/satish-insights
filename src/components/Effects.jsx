@@ -25,7 +25,10 @@ export default function Effects() {
 
   useEffect(() => {
     setReady(true);
-    setWebGL(hasWebGL());
+    // Starting 3D is heavy, so it waits for the intro to finish
+    const introPlaying = document.documentElement.classList.contains('intro');
+    const timer = setTimeout(() => setWebGL(hasWebGL()), introPlaying ? 1500 : 0);
+    return () => clearTimeout(timer);
   }, []);
 
   if (!ready) return null;

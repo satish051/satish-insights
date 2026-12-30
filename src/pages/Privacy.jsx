@@ -1,13 +1,14 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
+import { useYear } from '../hooks/useYear';
 
-const content = `
+const content = (year) => `
 # Privacy Policy
 
-**Effective Date: ${new Date().getFullYear()}**
+**Effective Date: ${year}**
 
 At Satish Insights, your privacy is our priority. This document outlines the types of personal information that is received and collected by our website and how it is used.
 
@@ -28,10 +29,6 @@ If you have any questions about this Privacy Policy, please contact us.
 `;
 
 export default function Privacy() {
-  useEffect(() => {
-    document.title = 'Privacy Policy - Satish Insights';
-  }, []);
-
   return (
     <motion.main
       initial={{ opacity: 0, y: 10 }}
@@ -47,7 +44,7 @@ export default function Privacy() {
         </Link>
       </div>
       <div className="article-content glass-panel" style={{ padding: '40px' }}>
-        <ReactMarkdown>{content}</ReactMarkdown>
+        <ReactMarkdown>{content(useYear())}</ReactMarkdown>
       </div>
     </motion.main>
   );

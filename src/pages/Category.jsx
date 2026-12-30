@@ -1,24 +1,22 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { articles } from '../data/articles';
+import { categories } from '../data/pages';
 import Newsletter from '../components/Newsletter';
+import NotFound from './NotFound';
 
 export default function Category() {
   const { id } = useParams();
   
-  // Format id for display (e.g., 'technology' -> 'Technology', 'life-growth' -> 'Life & Growth')
-  const categoryName = id === 'life-growth' ? 'Life & Growth' : id.charAt(0).toUpperCase() + id.slice(1);
-  
+  const categoryName = Object.hasOwn(categories, id) ? categories[id] : null;
+  if (!categoryName) return <NotFound />;
+
   const categoryArticles = articles.filter(
     (a) => a.category.toLowerCase() === (id === 'life-growth' ? 'life' : id.toLowerCase()) || 
            a.category.toLowerCase() === categoryName.toLowerCase()
   );
-
-  useEffect(() => {
-    document.title = `${categoryName} - Satish Insights`;
-  }, [categoryName]);
 
   let themeColor = 'var(--accent-cyan)';
   if (id === 'money') themeColor = '#10b981';
