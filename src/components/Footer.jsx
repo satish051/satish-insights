@@ -76,8 +76,8 @@ export default function Footer() {
           <div className="footer-links-col">
             <h4 style={{ marginBottom: '16px', color: 'var(--text-main)' }}>Navigation</h4>
             <Link to="/" onClick={scrollToTop}>Home</Link>
-            <a href="/#works">My Works</a>
-            <a href="/#insights">Latest Insights</a>
+            <Link to="/#works">My Works</Link>
+            <Link to="/#insights">Latest Insights</Link>
           </div>
 
           {/* Legal Column */}

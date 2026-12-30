@@ -40,8 +40,7 @@ export default function Header() {
     let switched = false;
     const switchTheme = () => {
       switched = true;
-      document.body.classList.toggle('dark');
-      setIsDark(!isDark);
+      setIsDark(document.body.classList.toggle('dark'));
     };
     try {
       await triggerRealityWarp(switchTheme);
@@ -64,6 +63,7 @@ export default function Header() {
   return (
     <motion.header 
       className="site-header"
+      style={{ pointerEvents: hidden ? 'none' : 'auto' }} // never blocks taps while invisible
       variants={{
         visible: { y: 0, opacity: 1 },
         hidden: { y: "-100%", opacity: 0 }
@@ -86,9 +86,9 @@ export default function Header() {
                   {item.name}
                 </Link>
               ) : (
-                <a href={item.href} style={{ position: 'relative', zIndex: 10, padding: '6px 12px' }}>
+                <Link to={item.href} style={{ position: 'relative', zIndex: 10, padding: '6px 12px' }}>
                   {item.name}
-                </a>
+                </Link>
               )}
               {hoveredIndex === index && (
                 <motion.div
@@ -130,7 +130,7 @@ export default function Header() {
               item.isLink ? (
                 <Link key={item.name} to={item.href} onClick={handleHomeClick}>{item.name}</Link>
               ) : (
-                <a key={item.name} href={item.href} onClick={closeMobileMenu}>{item.name}</a>
+                <Link key={item.name} to={item.href} onClick={closeMobileMenu}>{item.name}</Link>
               )
             ))}
             <div 
@@ -144,7 +144,8 @@ export default function Header() {
                 padding: '16px'
               }}
             >
-              <ThemeToggle isDark={isDark} onToggle={toggleTheme} /> 
+              {/* The row handles the tap, so the icon must not switch the theme a second time */}
+              <ThemeToggle isDark={isDark} />
               <span>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
             </div>
           </motion.div>

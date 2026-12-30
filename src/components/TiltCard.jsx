@@ -85,6 +85,7 @@ const TiltCard = ({ children, className = '', style = {} }) => {
             transition: 'opacity 0.4s ease',
             filter: 'blur(10px)',
             zIndex: 0,
+            pointerEvents: 'none',
           }}
         />
 
@@ -96,6 +97,7 @@ const TiltCard = ({ children, className = '', style = {} }) => {
               style={{
                 position: 'absolute',
                 inset: 0,
+                pointerEvents: 'none', // a tilting shard can pass in front of the link
                 clipPath,
                 backgroundColor: 'var(--panel-bg)',
                 border: '1px solid var(--panel-border)',
