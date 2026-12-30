@@ -211,7 +211,7 @@ export default function Home() {
           </motion.div>
           <motion.div
             className="video-player-wrapper"
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 16 }} // stays inside the page margin, so it cannot widen the page
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >

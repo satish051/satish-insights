@@ -822,6 +822,12 @@ body.dark .astral-frozen {
   padding: 60px 0;
 }
 
+/* The paddings above reset the side margin from .container. This restores it on
+   screens too narrow to have free space at the sides, and leaves wide screens as they were. */
+.hero, .featured, .video-section {
+  padding-inline: clamp(0px, (1248px - 100vw) / 2, 24px);
+}
+
 .video-split-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
