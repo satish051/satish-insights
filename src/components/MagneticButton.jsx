@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
-export default function MagneticButton({ children, className, onClick, href }) {
+export default function MagneticButton({ children, className, href }) {
   const ref = useRef(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
@@ -31,7 +31,6 @@ export default function MagneticButton({ children, className, onClick, href }) {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={reset}
       className={`mystic-btn ${className}`}
-      onClick={onClick}
     >
       <span className="mystic-btn-content">{children}</span>
       <div className={`mystic-spell ${isHovered ? 'active' : ''}`}>

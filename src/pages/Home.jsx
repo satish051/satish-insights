@@ -20,6 +20,8 @@ export default function Home() {
   const [isMobile, setIsMobile] = useState(false);
   const location = useLocation();
   const worksRef = useRef(null);
+  const openedPhotoRef = useRef(null);
+  const closePhotoRef = useRef(null);
 
   const { scrollY } = useScroll();
   const heroY = useTransform(scrollY, [0, 400], [0, -80]);
@@ -83,6 +85,25 @@ export default function Home() {
       };
     }
   }, [location]);
+
+  // While a photo is open, the keyboard stays inside it. Closing returns to the same photo.
+  useEffect(() => {
+    if (!selectedPhoto) return;
+    closePhotoRef.current?.focus({ preventScroll: true });
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedPhoto(null);
+      // The close button is the only control. A held Enter must not close what it just opened.
+      if (e.key === 'Tab' || (e.key === 'Enter' && e.repeat)) {
+        e.preventDefault();
+        closePhotoRef.current?.focus({ preventScroll: true });
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      openedPhotoRef.current?.focus({ preventScroll: true });
+    };
+  }, [selectedPhoto]);
 
   return (
     <motion.main
@@ -189,7 +210,7 @@ export default function Home() {
           transition={{ duration: 0.6, delay: 0.65 }}
           style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '24px' }}
         >
-          <MagneticButton className="btn-primary hover-target" onClick={() => window.location.href = '#insights'}>
+          <MagneticButton href="#insights" className="btn-primary hover-target">
             Explore Articles <ArrowRight size={18} />
           </MagneticButton>
           <MagneticButton href="#works" className="btn-secondary hover-target">
@@ -351,7 +372,10 @@ export default function Home() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              onClick={() => setSelectedPhoto(photo)}
+              onClick={(e) => {
+                openedPhotoRef.current = e.currentTarget.querySelector('.photo-open');
+                setSelectedPhoto(photo);
+              }}
               style={{ cursor: 'pointer' }}
             >
               <motion.img layoutId={`photo-${photo.id}`} src={photo.url} alt={photo.title} />
@@ -359,6 +383,8 @@ export default function Home() {
                 <motion.h3 layoutId={`title-${photo.id}`}>{photo.title}</motion.h3>
                 <p>{photo.description}</p>
               </div>
+              {/* Covers the photo so the keyboard can reach it; the click is handled above */}
+              <button type="button" className="photo-open" aria-label={`Open ${photo.title}`} aria-haspopup="dialog" />
             </motion.div>
           ))}
         </div>
@@ -373,6 +399,9 @@ export default function Home() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="lightbox-overlay astral-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedPhoto.title}
             onClick={() => setSelectedPhoto(null)}
             style={{
               position: 'fixed',
@@ -388,6 +417,8 @@ export default function Home() {
             }}
           >
             <button
+              ref={closePhotoRef}
+              aria-label="Close photo"
               onClick={() => setSelectedPhoto(null)}
               style={{
                 position: 'absolute',

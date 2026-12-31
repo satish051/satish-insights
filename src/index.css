@@ -1204,6 +1204,28 @@ body.dark .astral-frozen {
   background: var(--accent-gradient);
 }
 
+/* Invisible button over each photo, for the keyboard and screen readers */
+.photo-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: none;
+  border: none;
+  outline: none; /* drawn on .photo-item, which would clip it here */
+  cursor: inherit;
+}
+
+.photo-item:has(.photo-open:focus-visible) {
+  opacity: 1 !important; /* a focused photo never waits for its fade-in */
+}
+
+.hero a:focus-visible,
+.photo-item:has(.photo-open:focus-visible),
+.lightbox-overlay button:focus-visible {
+  outline: 3px solid var(--accent-cyan);
+  outline-offset: 4px;
+}
+
 /* Enhanced film grain on photography */
 .photo-item::after {
   content: '';

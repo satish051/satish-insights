@@ -73,7 +73,7 @@ export default function Header() {
     >
       <div className="container header-inner">
         <motion.div whileHover={{ scale: 1.1, rotate: 10 }} whileTap={{ scale: 0.9 }}>
-          <Link to="/" onClick={handleHomeClick} className="logo text-gradient" style={{ display: 'flex', alignItems: 'center' }}>
+          <Link to="/" aria-label="Satish Insights home" onClick={handleHomeClick} className="logo text-gradient" style={{ display: 'flex', alignItems: 'center' }}>
             <Zap size={28} />
           </Link>
         </motion.div>
@@ -111,6 +111,8 @@ export default function Header() {
 
         <button 
           className="mobile-menu-btn" 
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isMobileMenuOpen}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           style={{background: 'none', border: 'none', color: 'var(--text-main)', cursor: 'pointer'}}
         >
