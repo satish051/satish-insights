@@ -12,13 +12,13 @@ const content = (year) => `
 
 By accessing and using Satish Insights, you accept and agree to be bound by the terms and provision of this agreement.
 
-### Content Use
+## Content Use
 All content provided on this blog is for informational purposes only. The owner of this blog makes no representations as to the accuracy or completeness of any information on this site or found by following any link on this site.
 
-### Copyright Policy
+## Copyright Policy
 Unless otherwise noted, Satish Insights is the legal copyright holder of all material on this blog and it may not be used, reprinted, modified, or published without our written consent.
 
-### Reserve Rights
+## Reserve Rights
 We reserve the right to change the focus of this blog, to shut it down, sell it, or to change the terms of use at our own discretion.
 
 By using our site, you consent to our website's Terms of Service.

@@ -18,6 +18,14 @@ html {
   --header-bg: rgba(249, 249, 246, 0.85);
   --shadow-magic: rgba(200, 90, 23, 0.15); /* Warm amber shadow */
 
+  /* The same colours for text, just dark enough to read (WCAG AA) */
+  --accent-text: #AF4F14;
+  --gold-text: #8B6508;
+  --money-text: #0B7A55;
+  --life-text: #C5334C;
+  --money-large: #0EA170; /* big headings need less contrast */
+  --number-opacity: 0.67;
+
   --success-stone: #00FF51;
   --error-crimson: #DC143C;
 
@@ -39,6 +47,13 @@ body.dark {
   --bg-gradient-2: rgba(255, 215, 0, 0.1);
   --header-bg: rgba(11, 12, 16, 0.85);
   --shadow-magic: rgba(243, 156, 18, 0.2); /* Neon glowing shadow */
+
+  --accent-text: var(--accent-cyan);
+  --gold-text: var(--accent-purple);
+  --money-text: #10b981;
+  --life-text: #f43f5e;
+  --money-large: #10b981;
+  --number-opacity: 0.55;
 }
 
 * {
@@ -256,7 +271,7 @@ main {
 .btn-primary:hover, .btn-secondary:hover, .mystic-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 0 20px rgba(243, 156, 18, 0.4), inset 0 0 20px rgba(243, 156, 18, 0.2);
-  color: var(--accent-purple);
+  color: var(--gold-text);
   border-color: var(--accent-purple);
   background: rgba(243, 156, 18, 0.05);
 }
@@ -391,7 +406,7 @@ main {
 }
 
 .ticker-item:hover {
-  color: var(--accent-cyan);
+  color: var(--accent-text);
 }
 
 @keyframes ticker {
@@ -411,7 +426,7 @@ main {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 3px;
-  color: var(--accent-cyan);
+  color: var(--accent-text);
   margin-bottom: 8px;
 }
 
@@ -518,10 +533,14 @@ main {
 
 .work-url {
   font-size: 0.78rem;
-  color: var(--accent-cyan);
+  color: var(--accent-text);
   font-family: monospace;
   margin-top: 4px;
   opacity: 0.8;
+}
+
+body:not(.dark) .work-url {
+  opacity: 1;
 }
 
 /* Header */
@@ -600,6 +619,12 @@ body.dark .rune-cipher-text::before {
 :root:not(body.dark) .rune-cipher-text::before {
   color: var(--accent-cyan);
   mix-blend-mode: color-burn;
+}
+
+/* The top bar sits above everything, so it would cover the close button of an open photo */
+body:has(.lightbox-overlay) .site-header {
+  visibility: hidden;
+  transition: none;
 }
 
 /* Astral Projection Modal Effects */
@@ -705,12 +730,13 @@ body.dark .astral-frozen {
   justify-content: space-between;
   align-items: center;
   font-size: 0.8rem;
-  color: var(--accent-purple);
+  color: var(--gold-text);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 
+.article-card h2,
 .article-card h3 {
   font-size: 1.2rem;
   margin-bottom: 4px;
@@ -726,7 +752,7 @@ body.dark .astral-frozen {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--accent-cyan);
+  color: var(--accent-text);
   font-weight: 500;
   margin-top: 8px;
   font-size: 0.875rem;
@@ -781,13 +807,17 @@ body.dark .astral-frozen {
   gap: 12px;
 }
 
+.footer-links-col h2 {
+  font-size: 1em !important; /* stays small on phones too */
+}
+
 .footer-links-col a {
   color: var(--text-muted);
   font-size: 0.95rem;
 }
 
 .footer-links-col a:hover {
-  color: var(--accent-cyan);
+  color: var(--accent-text);
 }
 
 .footer-bottom {
@@ -847,6 +877,11 @@ body.dark .astral-frozen {
   margin-bottom: 12px;
 }
 
+/* Small text on wide screens, so it needs the darker shades */
+body:not(.dark) .video-text-content h2 {
+  background-image: linear-gradient(135deg, var(--accent-text), var(--gold-text));
+}
+
 .video-text-content h3 {
   font-size: 1.9rem;
   margin-bottom: 16px;
@@ -902,6 +937,7 @@ body.dark .astral-frozen {
   margin-bottom: 24px;
 }
 
+.article-content.glass-panel h2,
 .article-content h3 {
   font-size: 1.5rem;
   margin-top: 32px;
@@ -1347,7 +1383,9 @@ body.dark .astral-frozen {
 
   h1 { font-size: 2.5rem !important; }
   h2 { font-size: 2rem !important; }
-  h3 { font-size: 1.5rem !important; }
+  h3,
+  .article-card h2,
+  .article-content.glass-panel h2 { font-size: 1.5rem !important; }
   
   .hero {
     padding-top: 100px;

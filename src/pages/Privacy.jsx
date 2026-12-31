@@ -11,16 +11,16 @@ const content = `
 
 Satish Insights is a personal blog by Satish Chandra Karki. You can read it without creating an account or giving your name or email address.
 
-### Information collected
+## Information collected
 - **Hosting:** Vercel hosts this site and may process technical information, such as your IP address and browser type, to deliver and protect it.
 - **Analytics:** This site does not use analytics.
 - **Browser storage:** This site does not set cookies. It saves one item in your browser: a note that you have seen the intro, so it does not play again. You can remove it by clearing this site's data in your browser.
 - **Other services:** Pages load their fonts from Google Fonts, so Google receives technical information such as your IP address and browser type.
 
-### If you email me
+## If you email me
 I receive your email address and message, and use them only to reply to you.
 
-### Contact
+## Contact
 Questions about this policy: [satishchandrakarki@gmail.com](mailto:satishchandrakarki@gmail.com)
 `;
 

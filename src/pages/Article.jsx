@@ -46,7 +46,7 @@ export default function Article() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            style={{color: article.color, fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '16px'}}
+            style={{color: article.textColor, fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '16px'}}
           >
             {article.category} • {article.date}
           </motion.div>

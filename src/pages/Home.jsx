@@ -169,7 +169,7 @@ export default function Home() {
               whileHover={{ scale: 1.1 }}
               whileDrag={{ scale: 1.3 }}
               className="text-gradient-animated cursor-grab"
-              style={{ animationDelay: '2s', '--gradient-start': '#10b981' }}
+              style={{ animationDelay: '2s', '--gradient-start': 'var(--money-large)' }}
             >
               finance
             </motion.span>
@@ -283,7 +283,7 @@ export default function Home() {
           >
             {works.map((work, index) => (
               <div key={work.id} style={{ width: isMobile ? '100%' : '100vw', padding: isMobile ? '0 0 40px 0' : '0 10vw', flexShrink: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                <div style={{ fontSize: '2.5rem', fontWeight: 'bold', color: 'var(--text-muted)', opacity: 0.15, marginBottom: '0.5rem', fontFamily: 'var(--font-serif)' }}>
+                <div style={{ fontSize: '2.5rem', fontWeight: 'bold', color: 'var(--text-muted)', opacity: 'var(--number-opacity)', marginBottom: '0.5rem', fontFamily: 'var(--font-serif)' }}>
                   0{index + 1}
                 </div>
                 <TiltCard>
@@ -342,7 +342,7 @@ export default function Home() {
                 <Link to={'/article/' + article.slug} className="article-card glass-panel hover-target" style={{ overflow: 'hidden', height: '100%', margin: 0, display: 'block', textDecoration: 'none' }}>
                   <img src={article.image} alt={article.title} className="article-image" />
                   <div className="article-meta">
-                    <span style={{ color: article.color }}>{article.category}</span>
+                    <span style={{ color: article.textColor }}>{article.category}</span>
                     <span>{article.date}</span>
                   </div>
                   <h3 style={{ color: 'var(--text-main)' }}>{article.title}</h3>
@@ -424,8 +424,9 @@ export default function Home() {
                 position: 'absolute',
                 top: '24px',
                 right: '24px',
-                background: 'rgba(255, 255, 255, 0.1)',
-                border: 'none',
+                zIndex: 1, // above the photo, which reaches the corner on phones
+                background: '#111',
+                border: '2px solid #fff',
                 color: '#fff',
                 borderRadius: '50%',
                 width: '48px',
@@ -469,7 +470,9 @@ export default function Home() {
                 transition={{ delay: 0.2 }}
                 style={{
                   marginTop: '24px',
-                  paddingBottom: '24px',
+                  padding: '12px 24px',
+                  borderRadius: '8px',
+                  background: 'var(--header-bg)', // the page behind can be light or dark
                   textAlign: 'center',
                   color: 'var(--text-main)'
                 }}

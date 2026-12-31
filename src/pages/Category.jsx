@@ -18,7 +18,7 @@ export default function Category() {
   );
 
   let themeColor = 'var(--accent-cyan)';
-  if (id === 'money') themeColor = '#10b981';
+  if (id === 'money') themeColor = 'var(--money-large)';
   if (id === 'life-growth') themeColor = '#f43f5e';
 
   return (
@@ -53,10 +53,10 @@ export default function Category() {
                 <article className="article-card glass-panel" style={{ overflow: 'hidden', height: '100%' }}>
                   <img src={article.image} alt={article.title} className="article-image" />
                   <div className="article-meta">
-                    <span style={{color: article.color}}>{article.category}</span>
+                    <span style={{color: article.textColor}}>{article.category}</span>
                     <span>{article.date}</span>
                   </div>
-                  <h3>{article.title}</h3>
+                  <h2>{article.title}</h2>
                   <p>{article.excerpt}</p>
                   <Link to={"/article/" + article.slug} className="read-more">Read Insight <ArrowRight size={16} /></Link>
                 </article>

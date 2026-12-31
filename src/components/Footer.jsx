@@ -74,7 +74,7 @@ export default function Footer() {
 
           {/* Links Column */}
           <div className="footer-links-col">
-            <h4 style={{ marginBottom: '16px', color: 'var(--text-main)' }}>Navigation</h4>
+            <h2 style={{ marginBottom: '16px', color: 'var(--text-main)' }}>Navigation</h2>
             <Link to="/" onClick={scrollToTop}>Home</Link>
             <Link to="/#works">My Works</Link>
             <Link to="/#insights">Latest Insights</Link>
@@ -82,7 +82,7 @@ export default function Footer() {
 
           {/* Legal Column */}
           <div className="footer-links-col">
-            <h4 style={{ marginBottom: '16px', color: 'var(--text-main)' }}>Legal</h4>
+            <h2 style={{ marginBottom: '16px', color: 'var(--text-main)' }}>Legal</h2>
             <Link to="/privacy" onClick={scrollToTop}>Privacy Policy</Link>
             <Link to="/terms" onClick={scrollToTop}>Terms of Service</Link>
             <a href="mailto:satishchandrakarki@gmail.com">Contact</a>
